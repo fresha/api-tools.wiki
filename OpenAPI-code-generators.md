@@ -1,5 +1,11 @@
 # Design Considerations
 
+Each generator has a few main parts:
+
+- CLI command module (see [yargs docs](https://yargs.js.org/docs/#api-reference-commandmodule) for more details), which should be located in `src/command.ts`. It is used by `@fresha/openapi-codegen-cli` to run a generator from command line
+- 
+- root generator, usually located in `part` subfolder
+
 # Existing OpenAPI generators
 
 - server-side

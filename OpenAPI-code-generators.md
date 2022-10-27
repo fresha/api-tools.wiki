@@ -1,7 +1,7 @@
 ## Existing generators
 
 - NestJS server
-- Elixir (Phoenix) server
+- [Elixir (Phoenix) server](Codegen---Elixir)
 - Fresha TypeScript client
 
 ## In a queue

@@ -1,1 +1,0 @@
-# This document describes how OpenAPI code generator for Elixir works

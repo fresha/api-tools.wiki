@@ -1,1 +1,0 @@
-# OpenAPI codegen - fetch() API client

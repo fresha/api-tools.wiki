@@ -23,13 +23,14 @@ $ npx fresha-openapi-codegen <GENERATOR_COMMAND> <OPTIONS>
 ```
 
 where `<GENERATOR_COMMAND>` and `<OPTIONS>` are generator name and options, correspondingly.
-By default, CLI comes with 5 bundles generators:
+By default, CLI comes with 6 bundled generators:
 
 - `server-elixir` - generates code for Elixir/Phoenix applications
 - `server-nestjs` - generates code for NestJS applications
-- `server-mock` - generates code for mock servers based on Mirage.js
+- `server-mock` - (experimental) generates code for mock servers based on Mirage.js
 - `client-fetch` - generates client code using Web Fetch API
 - `client-fresha` - generates client code for Fresha API clients
+- `docs-json-api` - (experimental) generates documentation for a JSON:API-compatible API
 
 ## Concrete generators
 
@@ -88,3 +89,9 @@ I needed to change several basic assumptions for `api-tools` code generators:
 3. We explicitly support JSON:API specification
 4. We use TypeScript instead of Java as the source language. This makes it easier to create
     cross-platform applications (including e.g. web- and desktop- based clients)
+5. We explicitly target OpenAPI 3.x and newer, skipping older versions
+6. We prefer using smaller and more focused code generators. In practice this means:
+    - using separate code generators for the client-side code and for the documentation
+    - using generators as part of larger workflows. For example, when building client libraries one
+      may use the generator to create some of the source code, and another templating tool to create
+      the rest of package files

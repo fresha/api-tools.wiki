@@ -29,7 +29,6 @@ By default, CLI comes with 6 bundled generators:
 - `server-nestjs` - generates code for NestJS applications
 - `server-mock` - (experimental) generates code for mock servers based on Mirage.js
 - `client-fetch` - generates client code using Web Fetch API
-- `client-fresha` - generates client code for Fresha API clients
 - `docs-json-api` - (experimental) generates documentation for a JSON:API-compatible API
 
 ## Concrete generators
@@ -43,8 +42,8 @@ later registered and exposed by `fresha-openapi-codegen`.
 
 Generator packages should be named like `@fresha/openapi-codegen-TYPE-SUBTYPE`, where `TYPE` should
 be either `server` or `client`, and `SUBTYPE` should indicate the tech stack the generator targets.
-For example, `openapi-codegen-client-fresha` means that it's a generator producing client-side code
-specific for Fresha clients.
+For example, `openapi-codegen-client-fetch` means that it's a generator producing client-side code
+using [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API).
 
 ### Generator design
 

@@ -18,6 +18,14 @@ deleteItemAt(index: number): void;
 clearItems(): void;
 ```
 
+If you need to lookup / mutate the collection based on other attribute, add corresponding functions. For example, a list of servers can also be queried / mutated by using URLs.
+
+```ts
+getServer(url: string): Server | undefined;
+getServerOrThrow(url: string): Server;
+deleteServer(url: string): void;
+```
+
 ### Interface for a key-based collection of `Item` models (i.e. map-like)
 
 Basic version

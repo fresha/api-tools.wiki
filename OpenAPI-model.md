@@ -26,6 +26,18 @@ getServerOrThrow(url: string): Server;
 deleteServer(url: string): void;
 ```
 
+### Interface for a set-like collection of `Item` models (i.e. set-like)
+
+Basic version
+
+```ts
+readonly itemCount: number;
+items(): IterableIterator<Item>;
+hasItem(item: Item): boolean;
+deleteItem(item: Item): void;
+clearItems(): void;
+```
+
 ### Interface for a key-based collection of `Item` models (i.e. map-like)
 
 Basic version

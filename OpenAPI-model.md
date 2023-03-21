@@ -14,10 +14,12 @@ Public API of this library is designed with the following goals in mind:
 - Model public API as TS interfaces, and put them in `packages/openapi-model/src/VER/model/types.ts`. Interface names should end with `Model`.
 - Implement public API using TS classes, located in `packages/openapi-model/src/VER/model/ITEM.ts`, where `ITEM` denotes the name of the corresponding entity, e.g. `Components` or `Schema`.
 - Use `get()` / `set()` to expose primitive attributes. Implement validation in setters.
-- Instead of collection attributes, model classes should expose a set of member functions
+- Instead of collection attributes, model classes should expose a set of member functions (see the following sections)
 - Classes should use private ES fields to hold their data (remember, encapsulation is important).
 
 ### Interface for an indexed collection of `Item` models
+
+Sometimes a model maintains an indexed collection of other models (e.g. `Components` maintains a collection of `Schema` objects). In such cases, you should provide a set of member functions:
 
 Basic version
 
@@ -29,7 +31,7 @@ deleteItemAt(index: number): void;
 clearItems(): void;
 ```
 
-If you need to lookup / mutate the collection based on other attribute, add corresponding functions. For example, a list of servers can also be queried / mutated by using URLs.
+If you need to lookup / mutate the collection based on other attribute, add corresponding functions. For example, a list of `Server` objects can also be queried / mutated by using URLs.
 
 ```ts
 getServer(url: string): Server | undefined;

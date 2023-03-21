@@ -2,9 +2,20 @@
 
 ## Coding guidelines
 
-- Model public API as TS interfaces, implement them separately. Do not expose implementation classes.
+Public API of this library is designed with the following goals in mind:
+
+- provide a rich set of features
+- make it easy to maintain the library
+- making it difficult to do wrong things (e.g. to corrupt internal state of models)
+
+### General
+
+- POJSO-s for OpenAPI spec are located in `packages/openapi-model/src/VER/types.ts`, where `VER` indicates version number of the specification
+- Model public API as TS interfaces, and put them in `packages/openapi-model/src/VER/model/types.ts`. Interface names should end with `Model`.
+- Implement public API using TS classes, located in `packages/openapi-model/src/VER/model/ITEM.ts`, where `ITEM` denotes the name of the corresponding entity, e.g. `Components` or `Schema`.
 - Use `get()` / `set()` to expose primitive attributes. Implement validation in setters.
 - Instead of collection attributes, model classes should expose a set of member functions
+- Classes should use private ES fields to hold their data (remember, encapsulation is important).
 
 ### Interface for an indexed collection of `Item` models
 
@@ -51,4 +62,10 @@ getItem(key: string): Item | undefined;
 getItemOrThrow(key: string): Item;
 deleteItem(key: string): void;
 clearItems(): void;
+```
+
+if you need to set models (e.g. for shared instances), add the following method
+
+```ts
+setItemModel(key: string, model: Item): void;
 ```

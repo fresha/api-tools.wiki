@@ -17,6 +17,16 @@ Public API of this library is designed with the following goals in mind:
 - Instead of collection attributes, model classes should expose a set of member functions (see the following sections)
 - Classes should use private ES fields to hold their data (remember, encapsulation is important).
 
+### Interface for a single model attribute
+
+Sometimes a model owns an instance of another model (e.g. a `Schema` model owns an instance of `ExternalDocumentation` class). In this case, provide the following set of attributes and member functions to query and mutate the embedded model:
+
+```ts
+readonly item: Nullable<Item>; // make it readonly
+setItem(args): Item; // creates a new, or replaces and existing value. Returns the new value
+deleteItem(): void; // resets the value of the attribute to its default state (most often the `null`)
+```
+
 ### Interface for an indexed collection of `Item` models
 
 Sometimes a model maintains an indexed collection of other models (e.g. `Components` maintains a collection of `Schema` objects). In such cases, you should provide a set of member functions:

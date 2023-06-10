@@ -50,17 +50,41 @@ This is an entry point for linter CLI. It:
 Contains public types used in this package. Most notably, includes:
 
 ```ts
-interface Rule {}
+interface RuleOptions {
+  autoFix?: boolean;
+}
 
-interface Ruleset {}
+interface Rule {
+  readonly id: string;
+  readonly autoFixable: boolean;
 
-interface Configuration {}
+  run(openapi: OpenAPI, result: LintResult, options: RuleOptions): boolean;
+}
 
-interface Linter {}
+interface Ruleset {
+  readonly id: string;
 
-interface LintResult {}
+  run(openapi: OpenAPIModel, result: LintResult, config: LinterConfig): void;
+}
 
-interface ResultFormatter {}
+interface LinterConfig {}
+
+interface Linter {
+  run(openapi: OpenAPIModel);
+  print(formatter: ResultFormatter): void;
+}
+
+interface LintResult {
+  readonly count: number;
+  
+  addError(message: string): void;
+  addWarning(message: string): void;
+}
+
+interface ResultFormatter {
+  printError(): void;
+  printWarning(): void;
+}
 ```
 
 ## src/linter

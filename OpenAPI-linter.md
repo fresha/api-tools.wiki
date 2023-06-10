@@ -105,12 +105,12 @@ interface ResultFormatter {
 
 # Command line options
 
-- `--config` - path to the configuration file
+- `--config <FILE>` - path to the configuration file
 - `--verbose` - prints more information
 - `--fix` - automatically fix problems
-- `--format` - use specified output format
+- `--format <NAME>` - use specified output format
 - `--help` - show help
 - `--version` - show package version
 - `--init` - initializes a configuration wizard that helps to create a config file
-- `--max-warnings` - minimal number of warnings to trigger non-zero exit code
+- `--max-warnings <N>` - minimal number of warnings to trigger non-zero exit code
 - `--print-config` - prints configuration used

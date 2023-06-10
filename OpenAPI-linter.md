@@ -50,19 +50,24 @@ This is an entry point for linter CLI. It:
 Contains public types used in this package. Most notably, includes:
 
 ```ts
+type RuleSeverity = 'error' | 'warning';
+
 interface RuleOptions {
   autoFix?: boolean;
+  severity?: RuleSeverity | false;
 }
 
 interface Rule {
   readonly id: string;
   readonly autoFixable: boolean;
+  readonly severity: RuleSeverity;
 
-  run(openapi: OpenAPI, result: LintResult, options: RuleOptions): boolean;
+  run(openapi: OpenAPI, result: LintResult): boolean;
 }
 
 interface Ruleset {
   readonly id: string;
+  readonly rules: ReadonlyArray<Rule>;
 
   run(openapi: OpenAPIModel, result: LintResult, config: LinterConfig): void;
 }
@@ -84,6 +89,7 @@ interface LintResult {
 interface ResultFormatter {
   printError(): void;
   printWarning(): void;
+  printSummary(): void;
 }
 ```
 

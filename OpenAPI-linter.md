@@ -70,6 +70,9 @@ interface Ruleset {
 interface LinterConfig {
   autoFix?: boolean;
   verbose?: boolean;
+
+  // combined rules and rulesets
+  rules(): IterableIterator<Rule>;
 }
 
 interface Linter {
@@ -100,3 +103,14 @@ interface ResultFormatter {
 }
 ```
 
+# Command line options
+
+- `--config` - path to the configuration file
+- `--verbose` - prints more information
+- `--fix` - automatically fix problems
+- `--format` - use specified output format
+- `--help` - show help
+- `--version` - show package version
+- `--init` - initializes a configuration wizard that helps to create a config file
+- `--max-warnings` - minimal number of warnings to trigger non-zero exit code
+- `--print-config` - prints configuration used

@@ -2,6 +2,8 @@
 
 This document describes the architecture of the `fresha-openapi-lint` tool.
 
+# Key parts
+
 ```yaml
 /openapi-lint
   /bin
@@ -14,89 +16,87 @@ This document describes the architecture of the `fresha-openapi-lint` tool.
       ResultFormatter.ts
     /rules
       /fresha
-        index.ts
       /jsonapi
-        index.ts
       /openapi
-        index.ts
     api.ts
-    index.ts
+    cli.ts
     types.ts
 ```
 
-# Key parts
+- `bin/fresha-openapi-lint.js` - this file is run by `npx fresha-openap-lint`. All it does is to require `build/cli.js` (the transpiled version of the `src/cli.ts`)
+- `src/api.ts` - This is what gets required by `import '@fresha/openapi-lint';`, it exports the public API of the linter.
+- `src/cli.ts` - This is linter CLI. It:
+    1. parses the command line
+    2. loads linter configuration file and initializes a `LinterConfig` object
+    3. constructs `Linter` and `LintResult` objects
+    4. reads OpenAPI documents specified in the command line, and invokes `Linter.run` method on each of them
+    5. creates a `ResultFormatter` instance and formats the linter result
+- `src/types.ts` - contains public types used in this package
+- `src/linter` - contains implementation of the linter functionality
+- `src/rules` - contains built-in rules and rulesets
+    - `src/rules/openapi` - generic OpenAPI 3.x rules
+    - `src/rules/jsonapi` - generic JSON:API rules
+    - `src/rules/fresha` - rules specific to Fresha
 
-## bin/fresha-openapi-lint.js
-
-entry point for `npx`.
-
-## src/api.ts
-
-This is entry point for linter API. This is what gets required by `import '@fresha/openapi-lint';`. 
-The module exposes the `Configuration`, the `Linter` and the `LintResult`.
-
-## src/index.ts
-
-This is an entry point for linter CLI. It:
-
-- parses the command line
-- constructs a `Configuration` object (either default or loads its content from a file)
-- constructs `Linter` and `LintResult` objects
-- reads schemas specified in the command line, and invokes `Linter.run` method on each of them
-- formats the `LintResult` object using specific formatter
-
-## src/types.ts
-
-Contains public types used in this package. Most notably, includes:
+# Public types
 
 ```ts
+// if errors are present
 type RuleSeverity = 'error' | 'warning';
 
+// these are passed to rules at the time of construction
 interface RuleOptions {
-  autoFix?: boolean;
-  severity?: RuleSeverity | false;
+  autoFix?: boolean; // should rule automatically fix stuff when run with --fix option
+  severity?: RuleSeverity | false; // false disables this rule
 }
 
+// tests a single aspect of API documents
 interface Rule {
-  readonly id: string;
-  readonly autoFixable: boolean;
-  readonly severity: RuleSeverity;
+  readonly id: string; // human-readable ID, must be unique
+  readonly autoFixable: boolean; // can this rule automatically fix issues ?
+  readonly severity: RuleSeverity; // how severely we treat issues from this rule
 
   run(openapi: OpenAPI, result: LintResult): boolean;
 }
 
+// a set of logically related rules
 interface Ruleset {
-  readonly id: string;
-  readonly rules: ReadonlyArray<Rule>;
+  readonly id: string; // human-readable ID, must be unique
+  readonly rules: ReadonlyArray<Rule>; // rules that will be applied
 
   run(openapi: OpenAPIModel, result: LintResult, config: LinterConfig): void;
 }
 
-interface LinterConfig {}
+interface LinterConfig {
+  autoFix?: boolean;
+  verbose?: boolean;
+}
 
 interface Linter {
   run(openapi: OpenAPIModel);
   print(formatter: ResultFormatter): void;
 }
 
+interface LinterIssue {
+  readonly ruleId: string; 
+  readonly severity: RuleSeverity;
+  readonly file: string;
+  readonly line: number;
+  readonly pointer: JSONPointer;
+  readonly message: string;
+  readonly link: URLString;
+}
+
 interface LintResult {
-  readonly count: number;
-  
-  addError(message: string): void;
-  addWarning(message: string): void;
+  readonly issueCount: number;
+  issues(): IterableIterator<LinterIssue>;
+
+  addError(message: string): LinterIssue;
+  addWarning(message: string): LinterIssue;
 }
 
 interface ResultFormatter {
-  printError(): void;
-  printWarning(): void;
-  printSummary(): void;
+  print(result: LintResult): void;
 }
 ```
 
-## src/linter
-
-Contains implementations of linter, lint result and linter configuration classes.
-
-## src/rules
-
-Contains built-in rules and rulesets
